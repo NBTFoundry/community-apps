@@ -59,3 +59,22 @@ This repository: [MPL-2.0](LICENSE). Each application keeps its own licence.
 
 Not affiliated with or endorsed by BMW AG. BMW, iDrive and NBT are trademarks
 of BMW AG.
+
+### Application artwork
+
+Keep the app's artwork and its license in its own repository, for example
+`release/icon.svg`, `release/icon.png`, and `release/ICON-LICENSE.md`. Export a
+non-interlaced 256 x 256, 8-bit RGBA PNG, at most 128 KiB. Add these arguments to
+the package description (with a Manager packaging workflow that supports icons):
+
+```text
+--icon
+release/icon.png
+--name
+My app
+```
+
+The signed `.nbt` stores these as `nbt/icon.png` and `nbt/name.txt`. They follow
+normal asset installation, updates and rollback. Old packages without artwork
+still install and show a letter fallback. The website catalog references the
+repository path with `iconSource`; it copies the release tag's PNG directly.
