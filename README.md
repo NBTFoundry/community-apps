@@ -15,6 +15,8 @@ its Apps tab.
    its `release/package.args`. Its licence must let us publish the built package.
    A `release/notes/X.Y.Z.md` beside it (what the version changes, for a car
    owner) tops the release's page.
+   Include [your app's icon and display name](docs/app-icons.md) in the
+   package description to show them on the car and phone.
 2. **A pull request** adding `apps/<id>.json`, where `<id>` is the package's
    `--app`:
    ```json
@@ -49,23 +51,18 @@ A new version is a pull request that changes `commit` and raises `version`.
 - Every capability in `package.args` has a reason, above all MOST messages,
   network ports and car data.
 - The application does what its summary says, and nothing else.
+- The icon belongs to the submitted source commit and its licence permits
+  distribution with the app and catalog.
 
 To try an application on your own car first, sign it with your own key: the
 template's [Your own key](https://github.com/NBTFoundry/template#your-own-key).
 
-## Licence
-
-This repository: [MPL-2.0](LICENSE). Each application keeps its own licence.
-
-Not affiliated with or endorsed by BMW AG. BMW, iDrive and NBT are trademarks
-of BMW AG.
-
-### Application artwork
+## Application icons
 
 Keep the app's artwork and its license in its own repository, for example
 `release/icon.svg`, `release/icon.png`, and `release/ICON-LICENSE.md`. Export a
 non-interlaced 256 x 256, 8-bit RGBA PNG, at most 128 KiB. Add these arguments to
-the package description (with a Manager packaging workflow that supports icons):
+`release/package.args`:
 
 ```text
 --icon
@@ -74,7 +71,17 @@ release/icon.png
 My app
 ```
 
-The signed `.nbt` stores these as `nbt/icon.png` and `nbt/name.txt`. They follow
-normal asset installation, updates and rollback. Old packages without artwork
-still install and show a letter fallback. The website catalog references the
-repository path with `iconSource`; it copies the release tag's PNG directly.
+The community release workflow supports these arguments. The signed `.nbt`
+carries the icon and name through installation, updates and rollback. Commit
+the artwork in **your app repository**, then pin that commit in `apps/<id>.json`.
+
+See [App icons and display names](docs/app-icons.md) for export requirements,
+local checks, and catalog setup. The website copies community artwork directly
+from the author's pinned source commit.
+
+## Licence
+
+This repository: [MPL-2.0](LICENSE). Each application keeps its own licence.
+
+Not affiliated with or endorsed by BMW AG. BMW, iDrive and NBT are trademarks
+of BMW AG.

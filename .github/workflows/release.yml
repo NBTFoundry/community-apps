@@ -61,7 +61,7 @@ jobs:
       max-parallel: 1
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.apps) }}
-    uses: NBTFoundry/manager/.github/workflows/app-release.yml@c66e3a62a088c282f17fd0dd3274967c7b4e6696 # manager 0.8.0: build image with sys/un.h
+    uses: NBTFoundry/manager/.github/workflows/app-release.yml@c66e3a62a088c282f17fd0dd3274967c7b4e6696 # app-owned icons and display names
     permissions:
       contents: write
       packages: read
