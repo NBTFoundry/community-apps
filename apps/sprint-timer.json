@@ -1,8 +1,8 @@
 {
   "repository": "landingilman-cmd/nbt-manager-decks",
   "commit": "040ce432f228448b6d4831552acd87f311ee0fef",
-  "version": "1.0.1",
-  "sdk": "89c062b4fea98e76d3aefef6b1cf338e5a767cff",
+  "version": "1.0.2",
+  "sdk": "40bdbe8a4d03ac2a3ff6230d76d1ca18c72d9bab",
   "build": "python3 runtime/build.py --app SprintTimer",
   "payload": "build/SprintTimer",
   "package-args": "release/sprint-timer.args",
