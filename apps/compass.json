@@ -1,0 +1,12 @@
+{
+  "repository": "beyondblog/bmw-evo-compass",
+  "commit": "0bc5860ca8f6f003efb5f2fb0cb2f3bd8d97c8c7",
+  "version": "0.4.0",
+  "sdk": "678b282871ecf3b0529ae881adecd964e2217e86",
+  "build": "make -j\"$(nproc)\" native native-check",
+  "payload": "build/nbt-compass-native",
+  "name": "Compass",
+  "summary": "The car's heading as a compass dial on the 6WB instrument cluster's navigation field, in Chinese or English. Gives way to the car's navigation.",
+  "license": "MPL-2.0 (fonts OFL-1.1)",
+  "category": "tool"
+}
