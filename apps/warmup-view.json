@@ -1,13 +1,13 @@
 {
   "repository": "landingilman-cmd/nbt-manager-decks",
-  "commit": "f26b54e3e787cd661fbc016fe552ded9fad42e78",
-  "version": "1.0.2",
+  "commit": "37c82cfe7fc2032029cab61562d23ba684d4460c",
+  "version": "1.1.0",
   "sdk": "1220a3807eb0fa82c53528d4518ddf87828a5c02",
   "build": "python3 runtime/build.py --app WarmupView",
   "payload": "build/WarmupView",
   "package-args": "release/warmup-view.args",
   "name": "Warm-up View",
-  "summary": "Shows oil, coolant and transmission temperatures, two-minute histories and a per-fluid session summary.",
+  "summary": "Shows fluid temperatures, two-minute histories and session changes, with an oil-only layout when other readings are unavailable.",
   "license": "MIT",
   "category": "tool"
 }
