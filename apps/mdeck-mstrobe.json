@@ -1,12 +1,12 @@
 {
   "repository": "mohamaddude1/mdeck-mstrobe",
-  "commit": "694b6bc969fd6aa73a5f1061748ff7131304f838",
-  "version": "0.3.9",
+  "commit": "bb797f074c7afbcb37c146cc52d86b0a611c58ee",
+  "version": "0.4.1",
   "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
   "build": "make qnx",
   "payload": "build/mdeck-mstrobe-qnx",
   "name": "MDeck MStrobe",
-  "summary": "Parked-only exterior light patterns with fail-closed gate and STOP hand-back. F90 FLM01 map; no DME dependency (single/twin-DME same); car proof pending.",
+  "summary": "Exterior light patterns (wigwag/police/covert/manual) with NO moving-car gate: can start/continue while moving (read+control+drive policy; legality/distraction = user responsibility). STOP/exit/pause/watchdog hand-back ungated. F90 FLM01 map; no DME dependency (single/twin-DME same); car proof pending.",
   "license": "MPL-2.0",
   "category": "tool"
 }
