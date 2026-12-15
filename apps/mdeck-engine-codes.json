@@ -1,12 +1,12 @@
 {
   "repository": "mohamaddude1/mdeck-engine-codes",
-  "commit": "0612e21fd0fd376d68037b3d52c6516f69acea2b",
-  "version": "0.5.9",
+  "commit": "55302562f0e330707d70ffb2be5e42f949eb4f42",
+  "version": "0.6.0",
   "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
   "build": "make qnx",
   "payload": "build/mdeck-clear-codes-qnx",
   "name": "MDeck Engine Codes",
-  "summary": "Scan and clear fault codes on 36 ECUs in batches of 12, DTC breakdown and saved logs. No fault catalogue bundled.",
+  "summary": "Scan and clear fault codes on 36 ECUs in batches of 12, DTC breakdown and saved logs. Single/twin DME auto detection. No fault catalogue bundled.",
   "license": "MPL-2.0",
   "category": "tool"
 }
