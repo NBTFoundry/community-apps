@@ -1,6 +1,6 @@
 {
   "repository": "mohamaddude1/mdeck-gauges",
-  "commit": "17c450eecac2ad867a8d37da8528e65d4fca0c23",
+  "commit": "866cbc25eed4a4a142fc35fc7b904fcd5968dc69",
   "version": "0.8.7",
   "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
   "build": "make qnx",
