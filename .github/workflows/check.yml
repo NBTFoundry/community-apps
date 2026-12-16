@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: MPL-2.0
 # A pull request's check: every entry is valid, no id is already another
-# repository's, and each changed application builds from its pinned commit with
-# NBT Manager's release workflow, without a secret and without signing. The
-# summary shows each changed application's package description for the review.
+# repository's, each changed application's source passes the scan for direct
+# access to the car, and it builds from its pinned commit with NBT Manager's
+# release workflow, without a secret and without signing. The summary shows
+# each changed application's package description and scan for the review.
 name: Check
 
 on:
@@ -35,8 +36,39 @@ jobs:
           echo "changed=$changed" >>"$GITHUB_OUTPUT"
           python3 -I tools/review_summary.py "$changed" >>"$GITHUB_STEP_SUMMARY"
 
-  build:
+  # The source at each pinned commit, read from git without a checkout or a
+  # build (nothing of it runs): its own connection to the diagnostic gateway,
+  # in-car addresses or raw sockets fail the check; sockets, programs and
+  # system paths are listed for the review. No secret. A maintainer lifts a
+  # Fail for one source commit in review/scan-overrides.json, read from main
+  # only, never from the pull request.
+  scan:
     needs: entries
+    if: ${{ needs.entries.outputs.changed != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Source scan
+        env:
+          CHANGED: ${{ needs.entries.outputs.changed }}
+        run: |
+          git fetch -q --depth 1 --no-tags origin main
+          overrides="$RUNNER_TEMP/scan-overrides.json"
+          if git cat-file -e FETCH_HEAD:review/scan-overrides.json 2>/dev/null; then
+            git show FETCH_HEAD:review/scan-overrides.json >"$overrides"
+          else
+            echo '{"overrides": {}}' >"$overrides"
+          fi
+          python3 -B -I tools/scan_sources.py --work "$RUNNER_TEMP/scan" --overrides "$overrides" \
+            --summary "$GITHUB_STEP_SUMMARY" --annotate "$CHANGED"
+
+  build:
+    needs: [entries, scan]
     if: ${{ needs.entries.outputs.changed != '[]' }}
     strategy:
       fail-fast: false

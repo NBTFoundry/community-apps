@@ -1,0 +1,4 @@
+{
+  "about": "Source scan Fails a maintainer lifted after reading the code, one source commit each: \"<owner>/<name>@<40-digit commit>\": \"why\". The check reads this file from main only (tools/scan_sources.py).",
+  "overrides": {}
+}
