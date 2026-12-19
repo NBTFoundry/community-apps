@@ -24,7 +24,7 @@ its Apps tab.
      "repository": "you/nf-clock",
      "commit": "<the 40-digit commit to build>",
      "version": "1.0.0",
-     "sdk": "<the NBTFoundry/sdk commit it builds against>",
+     "sdk": "<the NBTFoundry/sdk commit it builds against, on its main>",
      "build": "make -j\"$(nproc)\" module",
      "payload": "build/nbt-clock.so",
      "name": "Clock",
@@ -36,8 +36,10 @@ its Apps tab.
    Optional: `"package-args"` (default `release/package.args`), `"lfs": true`
    when the build needs Git LFS files. `category`: `game`, `emulator`, `tool`
    or `system`.
-3. **The check** validates the entry and builds your application at that
-   commit, without signing it. Its summary shows your package description.
+3. **The check** validates the entry, scans the source at that commit for
+   direct access to the car ([below](#talking-to-the-car)) and builds your
+   application, without signing it. Its summary shows your package
+   description and the scan's findings.
 4. **Review and release:** a maintainer reads the source at that commit and
    merges. The release workflow builds it again; once a maintainer approves the
    signing, `<id>-vX.Y.Z` is published here and the phone app lists it.
@@ -50,12 +52,31 @@ A new version is a pull request that changes `commit` and raises `version`.
 - The id is new: an id NBTFoundry already ships is refused by the check.
 - Every capability in `package.args` has a reason, above all MOST messages,
   network ports and car data.
-- The application does what its summary says, and nothing else.
+- The application does what its summary says, and nothing else, and talks
+  to the car only through the manager ([below](#talking-to-the-car)).
 - The icon belongs to the submitted source commit and its licence permits
   distribution with the app and catalog.
 
 To try an application on your own car first, sign it with your own key: the
 template's [Your own key](https://github.com/NBTFoundry/template#your-own-key).
+
+## Talking to the car
+
+An application reaches the car only through NBT Manager's bridges, the
+sockets the manager hands it, within the permissions the owner approves. Its
+own connection to the car is refused, as those permissions would not cover it:
+
+- the diagnostic gateway (HSFZ ports 6801 and 6811, DoIP 13400), its address
+  file (`gateway-ip.txt`), lease or link (`dwc0`);
+- in-car addresses (`169.254.x.x`, `160.48.x.x`, ENET `192.168.16.x`), SOME/IP;
+- raw or CAN sockets.
+
+The check's source scan fails on these and lists sockets, other addresses,
+started programs, loaded libraries and system paths for the review. Only a
+maintainer can lift a failure, for one source commit, after reading it. For
+UDS requests use the diag bridge (`--bridge-diag` in `package.args`): the
+manager shares the gateway with other testers and refuses clears while the
+car moves.
 
 ## Application icons
 

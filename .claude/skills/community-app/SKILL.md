@@ -32,6 +32,20 @@ are the author-facing contract; update them with changes to the pipeline.
   preflight and dependency checks. The pull request check builds without
   signing; a release also validates the packaged artwork. Use existing explicit
   session authorization for a signing gate, otherwise the user approves it.
+- The check's `scan` job (`tools/scan_sources.py`, before the build, no
+  secret) reads each changed entry's pinned commit from git, without a
+  checkout or a build. Fail: the app's own access to the car (gateway ports,
+  in-car addresses, `gateway-ip.txt`/`diag.lock`/`dwc0`, raw sockets) or an
+  `sdk` commit off NBTFoundry/sdk's main; in a comment, a data table (fonts)
+  or documentation it is a Warn. Warn: sockets, other addresses, programs, `dlopen`, system
+  paths, downloads, binaries, submodules of the author's own account (not
+  scanned; others are listed). Apps reach the car only through the bridges
+  (README "Talking to the car"). To lift a Fail after reading the code, commit
+  `"<owner>/<name>@<commit>": "<why>"` to `review/scan-overrides.json` on
+  main and re-run the failed jobs: the check reads that file from main only.
+  After a rule change, also run the opt-in online test:
+  `NBT_SCAN_ONLINE=1 python3 -B -I -m unittest discover -s tests -k Online`
+  (every current entry passes; pull request #19's direct-HSFZ commit fails).
 
 Run `python3 -B -I -m unittest discover -s tests` and
 `python3 -B -I tools/check_entries.py --reserved ../NBTFoundry.github.io/apps.json`

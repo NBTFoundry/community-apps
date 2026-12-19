@@ -1,0 +1,12 @@
+{
+  "repository": "mohamaddude1/mdeck-shift",
+  "commit": "2d75805fdbbc024003b8863ead950b506416984f",
+  "version": "0.3.7",
+  "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
+  "build": "make qnx",
+  "payload": "build/mdeck-shift-qnx",
+  "name": "MDeck Shift",
+  "summary": "SHIFT/LAUNCH/WARM-UP shift-light dashboard for single/twin-DME cars (auto-detect); banks never averaged, read-only.",
+  "license": "MPL-2.0",
+  "category": "tool"
+}

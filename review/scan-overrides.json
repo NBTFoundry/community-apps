@@ -1,0 +1,6 @@
+{
+  "about": "Source scan Fails a maintainer lifted after reading the code, one source commit each: \"<owner>/<name>@<40-digit commit>\": \"why\". The check reads this file from main only (tools/scan_sources.py).",
+  "overrides": {
+    "mohamaddude1/mdeck-engine-codes@9d5205c8e7fca949e5e08c215484f05b80e7fce5": "The three gateway-port Fails are in tools/check_registry.py, a test script that asserts 6801/6811/HSFZ are absent from src/. src/ opens no sockets; diagnostics only through the bridge diag policy (12 ECUs). Read 2026-12-17 (PR #19)."
+  }
+}

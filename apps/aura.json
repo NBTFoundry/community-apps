@@ -1,0 +1,12 @@
+{
+  "repository": "avitek-software/nf-aura",
+  "commit": "2aca6f0f2570025c2bdeed40ac96a1f515fc1b1f",
+  "version": "0.3.1",
+  "sdk": "1c89b17162843991188926f11808a03bb4c6a52a",
+  "build": "make -j\"$(nproc)\" module",
+  "payload": "build/nbt-aura.so",
+  "name": "Aura",
+  "summary": "Calm animated scenes for the iDrive screen: spectrum bars, a real fireplace and a mountain waterfall, chosen from a gallery.",
+  "license": "MPL-2.0 AND MIT AND OFL-1.1 AND CC-BY-SA-4.0 AND CC0-1.0",
+  "category": "tool"
+}
