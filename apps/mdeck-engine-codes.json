@@ -1,7 +1,7 @@
 {
   "repository": "mohamaddude1/mdeck-engine-codes",
-  "commit": "9d5205c8e7fca949e5e08c215484f05b80e7fce5",
-  "version": "0.6.2",
+  "commit": "d2457c9482e7ae4552393e719ee4576a59511aa9",
+  "version": "0.6.4",
   "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
   "build": "make qnx",
   "payload": "build/mdeck-clear-codes-qnx",
