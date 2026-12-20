@@ -1,0 +1,13 @@
+{
+  "repository": "beyondblog/bmw-evo-lyrics",
+  "commit": "038978e45f75ce3c746e0579891936eef1840dcc",
+  "version": "0.3.5",
+  "sdk": "678b282871ecf3b0529ae881adecd964e2217e86",
+  "build": "make -j\"$(nproc)\" native native-check",
+  "payload": "build/nbt-lyrics-native",
+  "assets": "assets",
+  "name": "Lyrics",
+  "summary": "CarPlay car lyrics on the instrument cluster, and a music page on the screen: artwork, lyrics, progress, previous/play-pause/next.",
+  "license": "MPL-2.0 (fonts OFL-1.1, stb MIT)",
+  "category": "tool"
+}
