@@ -1,7 +1,7 @@
 {
   "repository": "mohamaddude1/mdeck-shift",
-  "commit": "d2027636c14df44f335e61050855f47e56aae0b2",
-  "version": "0.3.9",
+  "commit": "71068b3143b9032c6d95d28163a9a92ffcfa828e",
+  "version": "0.3.12",
   "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
   "build": "make qnx",
   "payload": "build/mdeck-shift-qnx",
