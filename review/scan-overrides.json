@@ -1,6 +1,7 @@
 {
   "about": "Source scan Fails a maintainer lifted after reading the code, one source commit each: \"<owner>/<name>@<40-digit commit>\": \"why\". The check reads this file from main only (tools/scan_sources.py).",
   "overrides": {
-    "mohamaddude1/mdeck-engine-codes@9d5205c8e7fca949e5e08c215484f05b80e7fce5": "The three gateway-port Fails are in tools/check_registry.py, a test script that asserts 6801/6811/HSFZ are absent from src/. src/ opens no sockets; diagnostics only through the bridge diag policy (12 ECUs). Read 2026-12-17 (PR #19)."
+    "mohamaddude1/mdeck-engine-codes@9d5205c8e7fca949e5e08c215484f05b80e7fce5": "The three gateway-port Fails are in tools/check_registry.py, a test script that asserts 6801/6811/HSFZ are absent from src/. src/ opens no sockets; diagnostics only through the bridge diag policy (12 ECUs). Read 2026-12-17 (PR #19).",
+    "mohamaddude1/mdeck-engine-codes@681ad9794eed42eb45b22b9bffac1163f33429f1": "Same as 9d5205c: the three gateway-port Fails are in tools/check_registry.py, the author's test script asserting 6801/6811 are absent from src/. src/ has no socket, connect, sockaddr, 6801, 6811 or HSFZ; diagnostics only through the bridge diag policy. Read 2026-12-20 (PR #25)."
   }
 }
