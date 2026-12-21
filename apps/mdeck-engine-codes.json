@@ -1,10 +1,12 @@
 {
   "repository": "mohamaddude1/mdeck-engine-codes",
   "commit": "681ad9794eed42eb45b22b9bffac1163f33429f1",
-  "version": "0.6.5",
+  "version": "0.6.6",
   "sdk": "0ea6d572efcde40a8f32a22d41b224fd50cd980b",
+  "sdk-x86": "2a80b9ff0092d696d578b15ffc28dcb208eacf1b",
   "build": "make qnx",
   "payload": "build/mdeck-clear-codes-qnx",
+  "x86": true,
   "name": "MDeck Engine Codes",
   "summary": "Read and clear fault codes via the Manager diagnostic bridge.",
   "license": "MPL-2.0",
