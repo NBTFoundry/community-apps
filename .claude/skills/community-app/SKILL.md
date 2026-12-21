@@ -13,6 +13,15 @@ are the author-facing contract; update them with changes to the pipeline.
   and SDK commit. `tools/check_entries.py` validates fields and reserved app
   ids; its matrix supplies the shared Manager workflow. Keep builds bound to
   the reviewed commit and signing in its separate release environment.
+- `"x86": true` adds the NBT's (x86) package by one rule for every entry
+  (`X86_BUILD` in `tools/check_entries.py`): the tree cleaned after the NBT EVO
+  build, `build` again with `QNX_CPU=x86`, the same payload path, against
+  `"sdk-x86"` (an SDK commit on main from v0.22.0 on) when `sdk` is older. Only
+  for apps that draw on the CPU there (UI kit, `present_pixels`); own shaders
+  stay NBT EVO only. Before enabling: build with the rule, the app's tests,
+  `check_qnx_imports.py` on the x86 sysroot and the simulator's
+  `tools/app_sweep.py --target nbt`; then a patch version for the same commit,
+  and the catalog's `platforms["qnx6.5-x86"]` in apps.json.
 - The author repository owns its icon, editable source and licence under
   `release/`. Its package arguments declare `--icon` and `--name`; paths are
   relative to that repository root. Packaging takes these files from source,

@@ -34,8 +34,9 @@ its Apps tab.
    }
    ```
    Optional: `"package-args"` (default `release/package.args`), `"lfs": true`
-   when the build needs Git LFS files. `category`: `game`, `emulator`, `tool`
-   or `system`.
+   when the build needs Git LFS files, `"x86": true` for a package for the
+   NBT (x86) too ([below](#the-nbt-x86)). `category`: `game`, `emulator`,
+   `tool` or `system`.
 3. **The check** validates the entry, scans the source at that commit for
    direct access to the car ([below](#talking-to-the-car)) and builds your
    application, without signing it. Its summary shows your package
@@ -77,6 +78,21 @@ maintainer can lift a failure, for one source commit, after reading it. For
 UDS requests use the diag bridge (`--bridge-diag` in `package.args`): the
 manager shares the gateway with other testers and refuses clears while the
 car moves.
+
+## The NBT (x86)
+
+With `"x86": true` the release carries `<id>-X.Y.Z-x86.nbt` for the NBT as
+well as the NBT EVO package. The same rule builds it for every application:
+after the NBT EVO build, the tree is cleaned (`git clean`, submodules too)
+and `build` runs again with `QNX_CPU=x86`; the payload is taken from the same
+path. `"sdk-x86"` (optional) is the NBTFoundry/sdk commit for that build,
+on its main, when `sdk` is older than the SDK's x86 support (v0.22.0); the
+NBT EVO package keeps `sdk`.
+
+The NBT's GPU has no GLSL compiler: the SDK draws on the CPU there
+(`VideoEgl::cpu_only()`, `present_pixels()`, the UI kit). An application that
+draws with its own shaders shows nothing on the NBT: leave `x86` out until it
+has a CPU path ([SDK docs](https://github.com/NBTFoundry/sdk/blob/main/docs/native-apps.md#the-nbt-x86)).
 
 ## Application icons
 

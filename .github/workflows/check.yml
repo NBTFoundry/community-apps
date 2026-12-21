@@ -74,7 +74,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.entries.outputs.changed) }}
-    uses: NBTFoundry/manager/.github/workflows/app-release.yml@8fedb1ab0efbb06504a0ee490fb5a13fa9983162 # manager 0.51.0 + every release a pre-release unless prerelease: false
+    uses: NBTFoundry/manager/.github/workflows/app-release.yml@ebb10d6557dc3b68e362a7a81354398df9316745 # manager 0.51.0 + every release a pre-release + sdk-ref-x86
     # The cap for the called workflow's jobs: its publish job (skipped here,
     # publish: false) declares contents: write, and every job declares its own;
     # the build job, which runs the submitted code, holds only contents: read.
@@ -91,4 +91,8 @@ jobs:
       payload: ${{ matrix.payload }}
       package-args: ${{ matrix['package-args'] }}
       lfs: ${{ matrix.lfs }}
+      # The NBT's (x86) package, for an entry with "x86": true (tools/check_entries.py).
+      build-x86: ${{ matrix['build-x86'] }}
+      payload-x86: ${{ matrix['payload-x86'] }}
+      sdk-ref-x86: ${{ matrix['sdk-x86'] }}
       publish: false

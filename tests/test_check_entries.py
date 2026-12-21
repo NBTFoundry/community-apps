@@ -39,6 +39,21 @@ class EntryTests(unittest.TestCase):
         item = check.matrix_item("clock", GOOD)
         self.assertEqual((item["package-args"], item["lfs"]), ("release/package.args", False))
 
+    def test_no_nbt_package_unless_asked(self):
+        item = check.matrix_item("clock", GOOD)
+        self.assertEqual((item["build-x86"], item["payload-x86"], item["sdk-x86"]), ("", "", ""))
+
+    def test_the_nbt_package_is_one_rule_for_every_application(self):
+        self.assertEqual(reasons(x86=True), [])
+        self.assertEqual(reasons(x86=True, **{"sdk-x86": "c" * 40}), [])
+        item = check.matrix_item("clock", {**GOOD, "x86": True})
+        self.assertEqual(item["build-x86"], check.X86_BUILD + GOOD["build"])
+        self.assertIn("QNX_CPU=x86", item["build-x86"])
+        self.assertTrue(item["build-x86"].startswith("git clean -ffdxq"))
+        self.assertEqual((item["payload-x86"], item["sdk-x86"]), (GOOD["payload"], GOOD["sdk"]))
+        item = check.matrix_item("clock", {**GOOD, "x86": True, "sdk-x86": "c" * 40})
+        self.assertEqual(item["sdk-x86"], "c" * 40)
+
     def test_the_examples_are_the_one_nbtfoundry_source(self):
         self.assertEqual(reasons(repository="NBTFoundry/examples"), [])
         self.assertTrue(reasons(repository="NBTFoundry/nf-doom"))
@@ -54,7 +69,8 @@ class EntryTests(unittest.TestCase):
                         {"version": "1.2"}, {"version": "0.0.0"}, {"version": "1000.0.0"},
                         {"build": "make\nrm -rf /"}, {"build": "x" * 201},
                         {"payload": "../outside"}, {"payload": "/abs"}, {"package-args": "a/../b"},
-                        {"lfs": "yes"}, {"name": ""}, {"summary": " padded"}, {"category": "other"},
+                        {"lfs": "yes"}, {"x86": "yes"}, {"sdk-x86": "c" * 40},
+                        {"x86": True, "sdk-x86": "main"}, {"name": ""}, {"summary": " padded"}, {"category": "other"},
                         {"name": None}, {"extra": 1}):
             with self.subTest(changes=changes):
                 self.assertTrue(reasons(**changes))

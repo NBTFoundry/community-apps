@@ -16,4 +16,7 @@ for item in json.loads(sys.argv[1]):
         text = f"(not readable: {error})"
     print(f"### {item['app']} {item['version']}\n\n"
           f"https://github.com/{item['repository']}/tree/{item['commit']}\n\n"
-          f"Build `{item['build']}`, payload `{item['payload']}`\n\n```\n{text.replace('```', '` ` `')}\n```\n")
+          f"Build `{item['build']}`, payload `{item['payload']}`\n\n"
+          + (f"NBT (x86) package too: SDK `{item['sdk-x86']}`, build `{item['build-x86']}`\n\n"
+             if item.get("build-x86") else "")
+          + f"```\n{text.replace('```', '` ` `')}\n```\n")

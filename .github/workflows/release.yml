@@ -61,7 +61,7 @@ jobs:
       max-parallel: 1
       matrix:
         include: ${{ fromJSON(needs.plan.outputs.apps) }}
-    uses: NBTFoundry/manager/.github/workflows/app-release.yml@8fedb1ab0efbb06504a0ee490fb5a13fa9983162 # manager 0.51.0 + every release a pre-release unless prerelease: false
+    uses: NBTFoundry/manager/.github/workflows/app-release.yml@ebb10d6557dc3b68e362a7a81354398df9316745 # manager 0.51.0 + every release a pre-release + sdk-ref-x86
     permissions:
       contents: write
       packages: read
@@ -77,3 +77,7 @@ jobs:
       payload: ${{ matrix.payload }}
       package-args: ${{ matrix['package-args'] }}
       lfs: ${{ matrix.lfs }}
+      # The NBT's (x86) package, for an entry with "x86": true (tools/check_entries.py).
+      build-x86: ${{ matrix['build-x86'] }}
+      payload-x86: ${{ matrix['payload-x86'] }}
+      sdk-ref-x86: ${{ matrix['sdk-x86'] }}

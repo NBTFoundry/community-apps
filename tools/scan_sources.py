@@ -15,7 +15,7 @@ the manager hands it, so its package's permissions cover what it can do. Its
 own connection to the gateway (HSFZ, DoIP) would not be covered.
 
 Fail: a gateway or in-car port or address, the gateway's address file, lease
-or link, raw sockets; an sdk commit that is not on NBTFoundry/sdk's main.
+or link, raw sockets; an sdk (or sdk-x86) commit that is not on NBTFoundry/sdk's main.
 Warn (for the review): sockets, broadcast, addresses, programs started,
 libraries loaded, system paths, downloads, binaries. A Fail in a comment, a
 data table (fonts) or documentation is a warning, unless code includes the
@@ -591,9 +591,13 @@ def main():
     for item in items:
         app, repository, commit = str(item.get("app")), str(item.get("repository")), str(item.get("commit"))
         sdk = str(item.get("sdk", ""))
+        # The NBT's (x86) package may build against an SDK commit of its own.
+        sdk_x86 = str(item.get("sdk-x86") or "")
+        sdks = [sdk] + ([sdk_x86] if sdk_x86 and sdk_x86 != sdk else [])
         override = overrides.get(f"{repository.lower()}@{commit}")
         findings, scanned, subs, error = [], 0, [], None
-        if not REPO.fullmatch(repository) or not COMMIT.fullmatch(commit) or (sdk and not COMMIT.fullmatch(sdk)):
+        if not REPO.fullmatch(repository) or not COMMIT.fullmatch(commit) or any(
+                one and not COMMIT.fullmatch(one) for one in sdks):
             error = "repository or commit malformed"
         else:
             try:
@@ -602,9 +606,10 @@ def main():
                     done[key] = scan_tree(repository, *read_commit(fetch(args.work, repository, commit), commit),
                                           build=str(item.get("build", "")))
                 findings, scanned, subs = done[key]
-                if sdk and not sdk_on_main(args.work, sdk):
-                    findings = findings + [(FAIL, "sdk-pin", f"the sdk commit is not on {SDK}'s main",
-                                            f"apps/{app}.json", 0, sdk, "")]
+                for one in sdks:
+                    if one and not sdk_on_main(args.work, one):
+                        findings = findings + [(FAIL, "sdk-pin", f"the sdk commit is not on {SDK}'s main",
+                                                f"apps/{app}.json", 0, one, "")]
             except (OSError, subprocess.SubprocessError, ValueError) as caught:
                 stderr = getattr(caught, "stderr", b"") or b""
                 error = (stderr.decode("utf-8", "replace").strip().splitlines() or [str(caught)])[-1]

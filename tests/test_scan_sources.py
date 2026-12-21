@@ -201,8 +201,8 @@ class Run(unittest.TestCase):
     """The command: overrides, exit status, report and annotations, with git
     replaced by fixed files."""
 
-    def run_scan(self, files, overrides=None, sdk_ok=True, annotate=False):
-        item = {"app": "clock", "repository": "Someone/nf-clock", "commit": "a" * 40, "sdk": "b" * 40}
+    def run_scan(self, files, overrides=None, sdk_ok=True, annotate=False, **extra):
+        item = {"app": "clock", "repository": "Someone/nf-clock", "commit": "a" * 40, "sdk": "b" * 40, **extra}
         with tempfile.TemporaryDirectory() as folder:
             folder = Path(folder)
             argv = ["scan_sources.py", "--work", str(folder / "work"), "--summary", str(folder / "summary.md"),
@@ -216,7 +216,7 @@ class Run(unittest.TestCase):
             with mock.patch.object(sys, "argv", argv), \
                     mock.patch.object(scan, "fetch", return_value=folder), \
                     mock.patch.object(scan, "read_commit", return_value=(iter(files), {}, {})), \
-                    mock.patch.object(scan, "sdk_on_main", return_value=sdk_ok), \
+                    mock.patch.object(scan, "sdk_on_main", side_effect=sdk_ok if callable(sdk_ok) else lambda *_: sdk_ok), \
                     contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
                 status = scan.main()
             summary = folder / "summary.md"
@@ -255,6 +255,14 @@ class Run(unittest.TestCase):
         status, summary, _ = self.run_scan([], sdk_ok=False)
         self.assertEqual(status, 1)
         self.assertIn("sdk-pin", summary)
+
+    def test_the_nbt_sdk_must_be_on_main_too(self):
+        on_main = lambda _work, commit: commit == "b" * 40
+        status, summary, _ = self.run_scan([], sdk_ok=on_main, **{"sdk-x86": "c" * 40})
+        self.assertEqual(status, 1)
+        self.assertIn("c" * 40, summary)
+        self.assertEqual(self.run_scan([], sdk_ok=on_main, **{"sdk-x86": "b" * 40})[0], 0)
+        self.assertEqual(self.run_scan([], **{"sdk-x86": "main"})[0], 1)
 
     def test_annotations_stay_on_one_line(self):
         files = [("src/a\n::error::x|`<b>.cpp", 20, b'gw = "169.254.21.3";\n')]

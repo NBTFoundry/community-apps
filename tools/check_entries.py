@@ -9,7 +9,11 @@ those changed since that commit, or with --only that one. Exits 1 with the
 reasons when an entry is invalid. --reserved names NBTFoundry.github.io's
 apps.json: an id that another repository already ships there (NBTFoundry's own
 applications, NBT Manager) is refused, so a community package signed with the
-apps key can never update one of them."""
+apps key can never update one of them.
+
+An entry with "x86": true also gets the NBT's (x86) package, by one rule for
+every application (X86_BUILD): its build again, in a clean tree, with QNX_CPU=x86
+and the SDK commit "sdk-x86" (default "sdk"), its payload at the same path."""
 
 import argparse
 import json
@@ -31,7 +35,12 @@ PATH = re.compile(r"[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\Z")
 CATEGORIES = {"game", "emulator", "tool", "system"}
 TEXT_LIMITS = {"name": 40, "summary": 160, "license": 80}
 REQUIRED = {"repository", "commit", "version", "sdk", "build", "payload", *TEXT_LIMITS, "category"}
-OPTIONAL = {"package-args": "release/package.args", "lfs": False}
+OPTIONAL = {"package-args": "release/package.args", "lfs": False, "x86": False, "sdk-x86": None}
+# The NBT's build, the same for every application: the NBT EVO build's output is
+# gone (the payload is already copied out), the SDK built for the NBT's CPU, the
+# payload where the NBT EVO build puts its own.
+X86_BUILD = ("git clean -ffdxq && git submodule foreach --quiet --recursive git clean -ffdxq"
+             " && export QNX_CPU=x86 && ")
 
 
 def problems(app, entry, reserved):
@@ -65,8 +74,11 @@ def problems(app, entry, reserved):
         value = entry.get(key, OPTIONAL.get(key))
         if not isinstance(value, str) or not PATH.fullmatch(value) or ".." in value.split("/"):
             yield f"{key} must be a path inside the repository"
-    if not isinstance(entry.get("lfs", False), bool):
-        yield "lfs must be true or false"
+    for key in ("lfs", "x86"):
+        if not isinstance(entry.get(key, False), bool):
+            yield f"{key} must be true or false"
+    if "sdk-x86" in entry and (entry.get("x86") is not True or not COMMIT.fullmatch(text("sdk-x86"))):
+        yield "sdk-x86 must be a full commit (40 lowercase hex digits), with x86 true"
     for key, limit in TEXT_LIMITS.items():
         value = text(key)
         if not 0 < len(value) <= limit or value != value.strip():
@@ -76,10 +88,14 @@ def problems(app, entry, reserved):
 
 
 def matrix_item(app, entry):
+    x86 = entry.get("x86", False)
     return {"app": app, "repository": entry["repository"], "commit": entry["commit"],
             "version": entry["version"], "sdk": entry["sdk"], "build": entry["build"],
             "payload": entry["payload"], "package-args": entry.get("package-args", OPTIONAL["package-args"]),
-            "lfs": entry.get("lfs", False)}
+            "lfs": entry.get("lfs", False),
+            "sdk-x86": entry.get("sdk-x86", entry["sdk"]) if x86 else "",
+            "build-x86": X86_BUILD + entry["build"] if x86 else "",
+            "payload-x86": entry["payload"] if x86 else ""}
 
 
 def changed_since(base):
