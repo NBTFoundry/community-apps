@@ -34,7 +34,9 @@ its Apps tab.
    }
    ```
    Optional: `"package-args"` (default `release/package.args`), `"lfs": true`
-   when the build needs Git LFS files. `category`: `game`, `emulator`, `tool`
+   when the build needs Git LFS files, `"assets"`: a folder of the repository
+   (after the build) whose files install next to the executable
+   (`NBT_ASSETS_DIR`), such as fonts. `category`: `game`, `emulator`, `tool`
    or `system`.
 3. **The check** validates the entry, scans the source at that commit for
    direct access to the car ([below](#talking-to-the-car)) and builds your

@@ -31,7 +31,7 @@ PATH = re.compile(r"[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\Z")
 CATEGORIES = {"game", "emulator", "tool", "system"}
 TEXT_LIMITS = {"name": 40, "summary": 160, "license": 80}
 REQUIRED = {"repository", "commit", "version", "sdk", "build", "payload", *TEXT_LIMITS, "category"}
-OPTIONAL = {"package-args": "release/package.args", "lfs": False}
+OPTIONAL = {"package-args": "release/package.args", "lfs": False, "assets": ""}
 
 
 def problems(app, entry, reserved):
@@ -65,6 +65,9 @@ def problems(app, entry, reserved):
         value = entry.get(key, OPTIONAL.get(key))
         if not isinstance(value, str) or not PATH.fullmatch(value) or ".." in value.split("/"):
             yield f"{key} must be a path inside the repository"
+    assets = entry.get("assets", "")
+    if assets != "" and (not isinstance(assets, str) or not PATH.fullmatch(assets) or ".." in assets.split("/")):
+        yield "assets must be a folder inside the repository, or empty"
     if not isinstance(entry.get("lfs", False), bool):
         yield "lfs must be true or false"
     for key, limit in TEXT_LIMITS.items():
@@ -79,7 +82,7 @@ def matrix_item(app, entry):
     return {"app": app, "repository": entry["repository"], "commit": entry["commit"],
             "version": entry["version"], "sdk": entry["sdk"], "build": entry["build"],
             "payload": entry["payload"], "package-args": entry.get("package-args", OPTIONAL["package-args"]),
-            "lfs": entry.get("lfs", False)}
+            "lfs": entry.get("lfs", False), "assets": entry.get("assets", "")}
 
 
 def changed_since(base):

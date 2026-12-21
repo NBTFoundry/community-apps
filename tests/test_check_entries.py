@@ -37,7 +37,12 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(reasons(), [])
         self.assertEqual(reasons(**{"package-args": "release/package.args", "lfs": True}), [])
         item = check.matrix_item("clock", GOOD)
-        self.assertEqual((item["package-args"], item["lfs"]), ("release/package.args", False))
+        self.assertEqual((item["package-args"], item["lfs"], item["assets"]), ("release/package.args", False, ""))
+
+    def test_an_assets_folder(self):
+        self.assertEqual(reasons(assets="assets"), [])
+        self.assertEqual(reasons(assets=""), [])
+        self.assertEqual(check.matrix_item("clock", dict(GOOD, assets="data/fonts"))["assets"], "data/fonts")
 
     def test_the_examples_are_the_one_nbtfoundry_source(self):
         self.assertEqual(reasons(repository="NBTFoundry/examples"), [])
@@ -54,7 +59,8 @@ class EntryTests(unittest.TestCase):
                         {"version": "1.2"}, {"version": "0.0.0"}, {"version": "1000.0.0"},
                         {"build": "make\nrm -rf /"}, {"build": "x" * 201},
                         {"payload": "../outside"}, {"payload": "/abs"}, {"package-args": "a/../b"},
-                        {"lfs": "yes"}, {"name": ""}, {"summary": " padded"}, {"category": "other"},
+                        {"lfs": "yes"}, {"assets": "../fonts"}, {"assets": "/abs"}, {"assets": 1},
+                        {"name": ""}, {"summary": " padded"}, {"category": "other"},
                         {"name": None}, {"extra": 1}):
             with self.subTest(changes=changes):
                 self.assertTrue(reasons(**changes))

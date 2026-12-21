@@ -91,4 +91,5 @@ jobs:
       payload: ${{ matrix.payload }}
       package-args: ${{ matrix['package-args'] }}
       lfs: ${{ matrix.lfs }}
+      assets: ${{ matrix.assets }}
       publish: false
