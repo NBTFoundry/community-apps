@@ -19,4 +19,6 @@ for item in json.loads(sys.argv[1]):
           f"Build `{item['build']}`, payload `{item['payload']}`\n\n"
           + (f"NBT (x86) package too: SDK `{item['sdk-x86']}`, build `{item['build-x86']}`\n\n"
              if item.get("build-x86") else "")
+          + (f"Assets folder `{item['assets']}`, installed next to the executable: its file count and size are in"
+             " this page's Assets part, once built\n\n" if item.get("assets") else "")
           + f"```\n{text.replace('```', '` ` `')}\n```\n")

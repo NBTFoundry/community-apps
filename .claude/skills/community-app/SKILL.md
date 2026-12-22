@@ -22,6 +22,14 @@ are the author-facing contract; update them with changes to the pipeline.
   `check_qnx_imports.py` on the x86 sysroot and the simulator's
   `tools/app_sweep.py --target nbt`; then a patch version for the same commit,
   and the catalog's `platforms["qnx6.5-x86"]` in apps.json.
+- `"assets": "<folder>"` installs a folder of the author's repository (or of the
+  build) next to the executable; `app-release.yml` takes it after each unit's
+  build. The archive comes from untrusted code: the Manager's
+  `tools/check_assets.py` (at the pinned commit) checks it before anything is
+  unpacked, in the `assets` job (the check too, with a trial package under a
+  throwaway key; its summary has the file count and size) and again in the
+  signing job. Limits: `manager/PROTOCOL.md`, "Assets". Review the files'
+  licences; needs NBT Manager 0.20.1.
 - The author repository owns its icon, editable source and licence under
   `release/`. Its package arguments declare `--icon` and `--name`; paths are
   relative to that repository root. Packaging takes these files from source,

@@ -1,9 +1,13 @@
 # SPDX-License-Identifier: MPL-2.0
+import contextlib
 import importlib.util
+import io
 import json
+import runpy
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
 spec = importlib.util.spec_from_file_location("check_entries", Path(__file__).resolve().parent.parent / "tools/check_entries.py")
 check = importlib.util.module_from_spec(spec)
@@ -38,6 +42,33 @@ class EntryTests(unittest.TestCase):
         self.assertEqual(reasons(**{"package-args": "release/package.args", "lfs": True}), [])
         item = check.matrix_item("clock", GOOD)
         self.assertEqual((item["package-args"], item["lfs"]), ("release/package.args", False))
+
+    def test_an_assets_folder(self):
+        self.assertEqual(check.matrix_item("clock", GOOD)["assets"], "")
+        for assets in ("", "assets", "data/fonts", "build/assets"):
+            self.assertEqual(reasons(assets=assets), [])
+            self.assertEqual(check.matrix_item("clock", {**GOOD, "assets": assets})["assets"], assets)
+        for assets in ("/abs", "..", "../fonts", "a/../../b", "a/..", ".", "a/./b", "a//b", "a/", "a b", "a\nb",
+                       "$(id)", 1, True, None, ["assets"], {"path": "assets"}):
+            with self.subTest(assets=assets):
+                self.assertEqual(list(check.problems("clock", {**GOOD, "assets": assets}, {})),
+                                 ["assets must be a folder inside the repository"])
+
+    def test_both_workflows_pass_the_assets_folder_on(self):
+        for name in ("check", "release"):
+            workflow = (check.ROOT / f".github/workflows/{name}.yml").read_text(encoding="utf-8")
+            self.assertIn("      assets: ${{ matrix.assets }}\n", workflow)
+
+    def test_the_review_summary_names_the_assets_folder(self):
+        def summary(**changes):
+            item = check.matrix_item("clock", {**GOOD, **changes})
+            with mock.patch("urllib.request.urlopen", side_effect=OSError("offline")), \
+                    mock.patch.object(sys, "argv", ["review_summary.py", json.dumps([item])]), \
+                    contextlib.redirect_stdout(io.StringIO()) as output:
+                runpy.run_path(str(check.ROOT / "tools/review_summary.py"))
+            return output.getvalue()
+        self.assertIn("Assets folder `data/fonts`", summary(assets="data/fonts"))
+        self.assertNotIn("Assets", summary())
 
     def test_no_nbt_package_unless_asked(self):
         item = check.matrix_item("clock", GOOD)

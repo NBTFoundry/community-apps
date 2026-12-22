@@ -90,6 +90,8 @@ jobs:
       build: ${{ matrix.build }}
       payload: ${{ matrix.payload }}
       package-args: ${{ matrix['package-args'] }}
+      # Files installed next to the executable; the build's archive is checked there.
+      assets: ${{ matrix.assets }}
       lfs: ${{ matrix.lfs }}
       # The NBT's (x86) package, for an entry with "x86": true (tools/check_entries.py).
       build-x86: ${{ matrix['build-x86'] }}

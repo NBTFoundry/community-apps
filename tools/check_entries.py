@@ -13,7 +13,8 @@ apps key can never update one of them.
 
 An entry with "x86": true also gets the NBT's (x86) package, by one rule for
 every application (X86_BUILD): its build again, in a clean tree, with QNX_CPU=x86
-and the SDK commit "sdk-x86" (default "sdk"), its payload at the same path."""
+and the SDK commit "sdk-x86" (default "sdk"), its payload and assets folder at
+the same paths."""
 
 import argparse
 import json
@@ -35,7 +36,7 @@ PATH = re.compile(r"[A-Za-z0-9._-]+(/[A-Za-z0-9._-]+)*\Z")
 CATEGORIES = {"game", "emulator", "tool", "system"}
 TEXT_LIMITS = {"name": 40, "summary": 160, "license": 80}
 REQUIRED = {"repository", "commit", "version", "sdk", "build", "payload", *TEXT_LIMITS, "category"}
-OPTIONAL = {"package-args": "release/package.args", "lfs": False, "x86": False, "sdk-x86": None}
+OPTIONAL = {"package-args": "release/package.args", "assets": "", "lfs": False, "x86": False, "sdk-x86": None}
 # The NBT's build, the same for every application: the NBT EVO build's output is
 # gone (the payload is already copied out), the SDK built for the NBT's CPU, the
 # payload where the NBT EVO build puts its own.
@@ -74,6 +75,10 @@ def problems(app, entry, reserved):
         value = entry.get(key, OPTIONAL.get(key))
         if not isinstance(value, str) or not PATH.fullmatch(value) or ".." in value.split("/"):
             yield f"{key} must be a path inside the repository"
+    assets = entry.get("assets", "")
+    if assets != "" and (not isinstance(assets, str) or not PATH.fullmatch(assets)
+                         or {".", ".."} & set(assets.split("/"))):
+        yield "assets must be a folder inside the repository"
     for key in ("lfs", "x86"):
         if not isinstance(entry.get(key, False), bool):
             yield f"{key} must be true or false"
@@ -92,7 +97,7 @@ def matrix_item(app, entry):
     return {"app": app, "repository": entry["repository"], "commit": entry["commit"],
             "version": entry["version"], "sdk": entry["sdk"], "build": entry["build"],
             "payload": entry["payload"], "package-args": entry.get("package-args", OPTIONAL["package-args"]),
-            "lfs": entry.get("lfs", False),
+            "assets": entry.get("assets", ""), "lfs": entry.get("lfs", False),
             "sdk-x86": entry.get("sdk-x86", entry["sdk"]) if x86 else "",
             "build-x86": X86_BUILD + entry["build"] if x86 else "",
             "payload-x86": entry["payload"] if x86 else ""}

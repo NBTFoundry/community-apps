@@ -34,9 +34,10 @@ its Apps tab.
    }
    ```
    Optional: `"package-args"` (default `release/package.args`), `"lfs": true`
-   when the build needs Git LFS files, `"x86": true` for a package for the
-   NBT (x86) too ([below](#the-nbt-x86)). `category`: `game`, `emulator`,
-   `tool` or `system`.
+   when the build needs Git LFS files, `"assets"` for a folder of files to
+   install with the app ([below](#files-beside-the-app)), `"x86": true` for a
+   package for the NBT (x86) too ([below](#the-nbt-x86)). `category`: `game`,
+   `emulator`, `tool` or `system`.
 3. **The check** validates the entry, scans the source at that commit for
    direct access to the car ([below](#talking-to-the-car)) and builds your
    application, without signing it. Its summary shows your package
@@ -79,15 +80,32 @@ UDS requests use the diag bridge (`--bridge-diag` in `package.args`): the
 manager shares the gateway with other testers and refuses clears while the
 car moves.
 
+## Files beside the app
+
+`"assets": "assets"` names a folder of your repository, or one your build
+fills, whose files (fonts, sounds, levels) install next to the executable. The
+app reads them in `NBT_ASSETS_DIR` (`lifecycle.assets_dir()`), read only.
+
+- Regular files only, no links: up to 4,096, 256 MiB in all, 64 MiB once
+  compressed with the executable.
+- Paths: up to 8 names of `A-Z a-z 0-9 . _ + -` (1 to 64 characters, none
+  starting with a dot), 160 characters in all.
+- `"x86": true`: the folder is taken again after the NBT build, for that
+  package.
+- Not in `package.args`: `--assets` there is refused.
+
+The check tries the package and its summary gives the file count and size.
+Include the files' licences.
+
 ## The NBT (x86)
 
 With `"x86": true` the release carries `<id>-X.Y.Z-x86.nbt` for the NBT as
 well as the NBT EVO package. The same rule builds it for every application:
 after the NBT EVO build, the tree is cleaned (`git clean`, submodules too)
-and `build` runs again with `QNX_CPU=x86`; the payload is taken from the same
-path. `"sdk-x86"` (optional) is the NBTFoundry/sdk commit for that build,
-on its main, when `sdk` is older than the SDK's x86 support (v0.22.0); the
-NBT EVO package keeps `sdk`.
+and `build` runs again with `QNX_CPU=x86`; the payload and the assets folder
+are taken from the same paths. `"sdk-x86"` (optional) is the NBTFoundry/sdk
+commit for that build, on its main, when `sdk` is older than the SDK's x86
+support (v0.22.0); the NBT EVO package keeps `sdk`.
 
 The NBT's GPU has no GLSL compiler: the SDK draws on the CPU there
 (`VideoEgl::cpu_only()`, `present_pixels()`, the UI kit). An application that
