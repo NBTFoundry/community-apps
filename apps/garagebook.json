@@ -1,10 +1,11 @@
 {
   "repository": "anonpug/GarageBook",
-  "commit": "672520f71459da172c6c49085af850a71fa7a5b8",
+  "commit": "98b76d359cd8fd1412cb0142ff1c7a7ad0b1c014",
   "version": "0.1.0",
   "sdk": "f93319135e340ff1a8c87157e8248744d8872c95",
   "build": "make -j\"$(nproc)\" module BUILD_DIR=build",
   "payload": "build/nbt-garagebook.so",
+  "assets": "legal",
   "name": "GarageBook",
   "summary": "A service notebook: log jobs, set your own intervals, track fitted parts and see what is due next.",
   "license": "MPL-2.0",
