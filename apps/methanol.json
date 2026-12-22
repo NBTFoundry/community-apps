@@ -1,6 +1,6 @@
 {
   "repository": "anonpug/MEthanol-NBT-Manager",
-  "commit": "2c99b18ae24033dde1c16117123c32b60fd49f98",
+  "commit": "56fcfcb0d14c22841cb51620e8e708d31d98b458",
   "version": "1.0.0",
   "sdk": "c3399906da518ff4d2f926921561b990761aa5e0",
   "build": "make -j\"$(nproc)\" check-native BUILD_DIR=build",
