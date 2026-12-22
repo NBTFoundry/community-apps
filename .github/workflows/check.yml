@@ -74,7 +74,7 @@ jobs:
       fail-fast: false
       matrix:
         include: ${{ fromJSON(needs.entries.outputs.changed) }}
-    uses: NBTFoundry/manager/.github/workflows/app-release.yml@ebb10d6557dc3b68e362a7a81354398df9316745 # manager 0.51.0 + every release a pre-release + sdk-ref-x86
+    uses: NBTFoundry/manager/.github/workflows/app-release.yml@45f8cbe7e777b034c3ec635b5fb58d94864936d3 # manager 0.51.2 + the assets archive checked before it is unpacked
     # The cap for the called workflow's jobs: its publish job (skipped here,
     # publish: false) declares contents: write, and every job declares its own;
     # the build job, which runs the submitted code, holds only contents: read.
