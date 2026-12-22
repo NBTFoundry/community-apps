@@ -1,0 +1,13 @@
+{
+  "repository": "anonpug/MEthanol-NBT-Manager",
+  "commit": "b61df6c3f9ad73ca468d7e9ee82423cb5a53e2f5",
+  "version": "1.0.0",
+  "sdk": "c3399906da518ff4d2f926921561b990761aa5e0",
+  "build": "make -j\"$(nproc)\" check-native BUILD_DIR=build",
+  "payload": "build/methanol",
+  "x86": true,
+  "name": "MEthanol",
+  "summary": "Plans ethanol blends: how much gasoline and flex fuel to add for a target like E40. Not fully tested yet; please report problems on GitHub.",
+  "license": "MPL-2.0 AND MIT",
+  "category": "tool"
+}
