@@ -1,6 +1,6 @@
 {
   "repository": "anonpug/GarageBook",
-  "commit": "98b76d359cd8fd1412cb0142ff1c7a7ad0b1c014",
+  "commit": "9abe496bc484c09be6539924c13674208f9c2413",
   "version": "0.1.0",
   "sdk": "f93319135e340ff1a8c87157e8248744d8872c95",
   "build": "make -j\"$(nproc)\" module BUILD_DIR=build",
