@@ -1,13 +1,13 @@
 {
   "repository": "yuanweize/nbt-health-studio",
-  "commit": "24af7d2eae5628eed49593339037cf7d35cdc982",
-  "version": "0.3.0",
+  "commit": "8acb8ab935dfe485a7a5e924ae4743b68f6d92f5",
+  "version": "0.4.0",
   "sdk": "cf21a8296fe56789dfb3f09edf78542f97d35039",
   "build": "make -j\"$(nproc)\" module",
   "payload": "build/nbt-healthstudio.so",
   "x86": true,
   "name": "Health Studio",
-  "summary": "Vehicle health, live data, trends and fault memory. Read only; details only parked.",
+  "summary": "Vehicle health, trends and read-only passenger diagnostics. Head-unit details only parked.",
   "license": "MPL-2.0",
   "category": "tool"
 }
