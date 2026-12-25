@@ -1,7 +1,7 @@
 {
   "repository": "yuanweize/nbt-health-studio",
-  "commit": "8acb8ab935dfe485a7a5e924ae4743b68f6d92f5",
-  "version": "0.4.0",
+  "commit": "76ec2a230ef9e70316ca01ccfb4658302e610089",
+  "version": "0.4.1",
   "sdk": "cf21a8296fe56789dfb3f09edf78542f97d35039",
   "build": "make -j\"$(nproc)\" module",
   "payload": "build/nbt-healthstudio.so",
