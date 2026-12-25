@@ -1,0 +1,13 @@
+{
+  "repository": "anonpug/GripMap",
+  "commit": "d67a507810049883b00c2725b608873eb8e338dc",
+  "version": "1.0.0",
+  "sdk": "f93319135e340ff1a8c87157e8248744d8872c95",
+  "build": "make -j\"$(nproc)\" module BUILD_DIR=build",
+  "payload": "build/nbt-gripmap.so",
+  "assets": "legal",
+  "name": "Grip Map",
+  "summary": "A live g-force circle with your best corner, hardest braking and best launch. For closed courses.",
+  "license": "MPL-2.0 AND MIT AND OFL-1.1",
+  "category": "tool"
+}
