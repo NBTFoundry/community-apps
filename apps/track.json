@@ -1,0 +1,12 @@
+{
+  "repository": "seblj06/idrive-circuit",
+  "commit": "ab96bff2c0ef65605d12af0a3178be918a5a7f55",
+  "version": "0.17.0",
+  "sdk": "678b282871ecf3b0529ae881adecd964e2217e86",
+  "build": "make -j\"$(nproc)\" native",
+  "payload": "build/nbt-track-native",
+  "name": "Circuit",
+  "summary": "Track-day dash: shift lights, GPS lap timer, tyres, temperatures, RaceChrono bridge, exhaust flap and lamp patterns. For closed courses. In French.",
+  "license": "MPL-2.0 (LVGL MIT, fonts OFL-1.1)",
+  "category": "tool"
+}
