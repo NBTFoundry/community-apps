@@ -1,8 +1,8 @@
 {
   "repository": "anonpug/GripMap",
-  "commit": "d67a507810049883b00c2725b608873eb8e338dc",
-  "version": "1.0.0",
-  "sdk": "f93319135e340ff1a8c87157e8248744d8872c95",
+  "commit": "fb7184e10bfac6fc6233f5d09e343f891b6e1fa7",
+  "version": "1.1.1",
+  "sdk": "cf21a8296fe56789dfb3f09edf78542f97d35039",
   "build": "make -j\"$(nproc)\" module BUILD_DIR=build",
   "payload": "build/nbt-gripmap.so",
   "assets": "legal",
