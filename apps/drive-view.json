@@ -1,13 +1,13 @@
 {
   "repository": "landingilman-cmd/nbt-manager-decks",
-  "commit": "f26b54e3e787cd661fbc016fe552ded9fad42e78",
-  "version": "1.0.2",
+  "commit": "37c82cfe7fc2032029cab61562d23ba684d4460c",
+  "version": "1.1.0",
   "sdk": "1220a3807eb0fa82c53528d4518ddf87828a5c02",
   "build": "python3 runtime/build.py --app DriveView",
   "payload": "build/DriveView",
   "package-args": "release/drive-view.args",
   "name": "Drive View",
-  "summary": "Shows live boost, RPM, road speed and oil temperature, with a snapshot of the readings at peak boost.",
+  "summary": "Shows speed, RPM, boost and oil temperature with a peak snapshot and a 30-second history you can pin and compare.",
   "license": "MIT",
   "category": "tool"
 }
