@@ -1,12 +1,12 @@
 {
   "repository": "webrankgenius/bimmer-diesel",
-  "commit": "5869b3f3ef443574c27d0200299024c3b4b5cd53",
-  "version": "0.2.1",
+  "commit": "8f6a3f09f863f18f6d761141139ab417008aaa3d",
+  "version": "0.3.0",
   "sdk": "678b282871ecf3b0529ae881adecd964e2217e86",
   "build": "make -j\"$(nproc)\" native native-check",
   "payload": "build/nbt-bimmer-diesel-native",
   "name": "Bimmer Diesel by CRVGARAGE",
-  "summary": "Read-only B47 and B57 dashboards for DPF, injector corrections, engine, turbo, ZF 8HP and 12 V battery data in English and Romanian.",
+  "summary": "Read-only B47 and B57 dashboards for fuel, trips, DPF, injectors, engine, turbo, ZF 8HP and 12 V battery data in English and Romanian.",
   "license": "MPL-2.0 (fonts OFL-1.1)",
   "category": "tool"
 }
