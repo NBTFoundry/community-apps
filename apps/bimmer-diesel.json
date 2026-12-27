@@ -1,7 +1,7 @@
 {
   "repository": "webrankgenius/bimmer-diesel",
-  "commit": "3658fe1d81045615065198d97ae93aa8cde61a74",
-  "version": "0.2.0",
+  "commit": "5869b3f3ef443574c27d0200299024c3b4b5cd53",
+  "version": "0.2.1",
   "sdk": "678b282871ecf3b0529ae881adecd964e2217e86",
   "build": "make -j\"$(nproc)\" native native-check",
   "payload": "build/nbt-bimmer-diesel-native",
