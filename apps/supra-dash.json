@@ -1,0 +1,12 @@
+{
+  "repository": "nvi-2x/Redline",
+  "commit": "4cfc669906aa3d3ae25887db8ed304fa70e5ed64",
+  "version": "0.3.0",
+  "sdk": "46380a72e0ec4c6548919f72bb3ade2ad9e6b6eb",
+  "build": "make -j\"$(nproc)\" module",
+  "payload": "build/nbt-supra-dash.so",
+  "name": "Redline",
+  "summary": "Five gauge screens for a GR Supra and BMWs with the same iDrive: speed, shift lights, boost, torque, power, temperatures, tires.",
+  "license": "MPL-2.0 AND MIT AND OFL-1.1",
+  "category": "tool"
+}
