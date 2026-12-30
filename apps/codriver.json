@@ -1,0 +1,13 @@
+{
+  "repository": "anonpug/CoDriver",
+  "commit": "845a4e1ec28d1979921071dc58803e39c6189ebd",
+  "version": "1.0.0",
+  "sdk": "f93319135e340ff1a8c87157e8248744d8872c95",
+  "build": "make -j\"$(nproc)\" native",
+  "payload": "build/nbt-codriver-native",
+  "assets": "legal",
+  "name": "CoDriver",
+  "summary": "Jokes over your music about how you drive, warns about cold oil and low fuel, and scores how smooth each drive was. Speaks English.",
+  "license": "MPL-2.0 AND MIT AND OFL-1.1",
+  "category": "tool"
+}
