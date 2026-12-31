@@ -1,0 +1,13 @@
+{
+  "repository": "wjcloudy/Wayline-NBT",
+  "commit": "ecffaa81e1d9199736bec28f87e93ff356e628cd",
+  "version": "0.5.13",
+  "sdk": "cc79fbdf0afd2ec16b7bcc3ea38d1556feef0e24",
+  "build": "sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends python3-numpy python3-pil fonts-lato && make -j\"$(nproc)\" ASSET_PY=/usr/bin/python3 module",
+  "payload": "build/wayline.so",
+  "assets": "build/resources",
+  "name": "Wayline",
+  "summary": "BMW i3 EV dashboard with read-only car data, charging, offline maps, test directions, optional phone link and parked fault scans.",
+  "license": "LicenseRef-Wayline, see NOTICE.md for third-party licences",
+  "category": "tool"
+}
