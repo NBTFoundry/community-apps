@@ -1,7 +1,7 @@
 {
   "repository": "anonpug/CoDriver",
-  "commit": "1ce6e74d4488f7242d629ed4c35408466cf99f9e",
-  "version": "1.0.2",
+  "commit": "e75fb8cf477f00f2a4c09c36318c33387aca77b0",
+  "version": "1.0.3",
   "sdk": "eacb0088501d7a9792f8f5a72b4c65ac287cda1c",
   "build": "make -j\"$(nproc)\" native",
   "payload": "build/nbt-codriver-native",
