@@ -1,7 +1,7 @@
 {
   "repository": "anonpug/GarageBook",
-  "commit": "407342853d8a67aaabe7ace7937bec817539eb80",
-  "version": "0.1.2",
+  "commit": "48dd795dac37ad8126e12e1e7e45940c8aad38b0",
+  "version": "0.1.3",
   "sdk": "eacb0088501d7a9792f8f5a72b4c65ac287cda1c",
   "build": "make -j\"$(nproc)\" module BUILD_DIR=build",
   "payload": "build/nbt-garagebook.so",
