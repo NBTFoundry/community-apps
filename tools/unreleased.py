@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Reads tag names on stdin; prints the JSON list (argv[1]) without the
-applications whose <app>-v<version> tag exists: a release is never redone."""
+"""Reads the published releases' tag names on stdin; prints the JSON list
+(argv[1]) without the applications whose <app>-v<version> is among them: a
+release is never redone."""
 import json
 import sys
 
