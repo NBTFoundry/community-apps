@@ -1,9 +1,9 @@
 {
   "repository": "avitek-software/nf-aura",
   "commit": "2da8fa50cd3645589b6e7b1b594a513a96a57d34",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "sdk": "1c89b17162843991188926f11808a03bb4c6a52a",
-  "sdk-x86": "31935a93d7effbf64eeba9137365cddc5d7aaf60",
+  "sdk-x86": "eb4793c998108a07af255a004c206d587cac41dd",
   "build": "make -j\"$(nproc)\" module",
   "payload": "build/nbt-aura.so",
   "x86": true,
