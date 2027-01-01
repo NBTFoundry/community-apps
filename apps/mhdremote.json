@@ -1,0 +1,13 @@
+{
+  "repository": "anonpug/MHDRemote",
+  "commit": "9aff661c4634455632fdda0de1d17a28b7ea2483",
+  "version": "0.1.0",
+  "sdk": "eacb0088501d7a9792f8f5a72b4c65ac287cda1c",
+  "build": "make -j\"$(nproc)\" native",
+  "payload": "build/nbt-mhdremote",
+  "assets": "legal",
+  "name": "MHD Remote",
+  "summary": "MHD+ map, exhaust flap and Max Cooling buttons on your iDrive screen, with one-press presets. Needs an MHD+ tune.",
+  "license": "MPL-2.0 AND MIT AND OFL-1.1",
+  "category": "tool"
+}
