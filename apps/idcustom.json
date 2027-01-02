@@ -1,0 +1,13 @@
+{
+  "repository": "wZerox99/iDCustom",
+  "commit": "eaf3406466aaf02c0643fdeade4dcb8728278863",
+  "version": "0.3.0",
+  "sdk": "1e487b9389160c3e0ac460c88697dec4abdb24d2",
+  "build": "make -j\"$(nproc)\" native",
+  "payload": "build/idcustom",
+  "assets": "assets",
+  "name": "iDCustom",
+  "summary": "Customise iDrive 6 vehicle art, accents, backgrounds and M startup films. Includes 15 effects and six profiles. Writes system files after confirmation.",
+  "license": "GPL-3.0-only",
+  "category": "system"
+}
