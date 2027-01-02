@@ -1,0 +1,12 @@
+{
+  "repository": "Keukenrol123522/ambient",
+  "commit": "bb89d2495a56a4a7438c48c456bc61e8b2e74286",
+  "version": "0.6.2",
+  "sdk": "e49171a0b9f92f0929b079c7bff21f6ccc2255a8",
+  "build": "make -j\"$(nproc)\" native-check",
+  "payload": "build/ambient-native",
+  "name": "AMBIENT",
+  "summary": "Your own colours for the interior ambient lights: scenes, a colour per zone, per driver and per driving mode, parked and on the road.",
+  "license": "MPL-2.0",
+  "category": "tool"
+}
